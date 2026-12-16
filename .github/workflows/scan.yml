@@ -32,14 +32,14 @@ jobs:
           java -jar /tmp/bd-detect/detect.jar \
             --blackduck.offline.mode=true \
             --detect.project.name="${{ github.event.repository.name }}" \
-            --detect.project.version.name="${{ github.sha }}" \
+            --detect.project.version.name="${{ github.ref_name }}" \
             --detect.output.path="/tmp/bd-scan/output" \
             --detect.cleanup=false \
             --logging.level.detect=INFO \
-            --detect.tools=DETECTOR \
-            --detect.docker.tar="/nginx_1.30.6_amd64.tar" \
+            --detect.tools=DETECTOR,DOCKER \
+            --detect.docker.tar="${{ github.workspace }}/nginx_1.30.6_amd64.tar" \
             --detect.target.type=SOURCE \
-            --detect.source.path="/"
+            --detect.source.path="${{ github.workspace }}"
           # コンテナ tar もスキャンする場合は以下を追加:
 
       - name: Upload BDIO artifacts for later import
