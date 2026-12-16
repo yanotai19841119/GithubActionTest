@@ -35,8 +35,11 @@ jobs:
             --detect.project.version.name="${{ github.sha }}" \
             --detect.output.path="/tmp/bd-scan/output" \
             --detect.cleanup=false \
-            --logging.level.detect=INFO
-            --detect.docker.tar="/nginx_1.30.6_amd64.tar"
+            --logging.level.detect=INFO \
+            --detect.tools=DETECTOR \
+            --detect.docker.tar="/nginx_1.30.6_amd64.tar" \
+            --detect.target.type=SOURCE \
+            --detect.source.path="/"
           # コンテナ tar もスキャンする場合は以下を追加:
 
       - name: Upload BDIO artifacts for later import
